@@ -1,0 +1,4 @@
+mecf.sqlite
+mecf.sqlite-shm
+mecf.sqlite-wal
+.venv
