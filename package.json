@@ -1,0 +1,13 @@
+{
+  "name": "mecf-dispatch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MECF equipment dispatch tracker",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

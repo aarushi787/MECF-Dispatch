@@ -2,7 +2,10 @@ const { DatabaseSync } = require('node:sqlite');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
-const db = new DatabaseSync(path.join(__dirname, 'mecf.sqlite'));
+// On Vercel the deployed bundle is read-only outside /tmp, and /tmp itself is wiped on every
+// cold start, so this is a demo-only setup there: data resets whenever a new instance spins up.
+const dbPath = process.env.VERCEL ? path.join('/tmp', 'mecf.sqlite') : path.join(__dirname, 'mecf.sqlite');
+const db = new DatabaseSync(dbPath);
 db.exec('PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL;');
 db.exec(`
   CREATE TABLE IF NOT EXISTS equipment (
